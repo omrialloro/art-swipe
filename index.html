@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Art Swipe</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="demo-banner" hidden>Demo mode — writes go to the console, not Supabase</div>
+
+  <main id="app">
+    <!-- ============ 1. ONBOARDING ============ -->
+    <section id="screen-onboarding" class="screen" hidden>
+      <h1>Art Swipe</h1>
+      <p class="lead">Swipe right on art you like, left on art you don't. Tap a card to look closer.</p>
+
+      <form id="form-profile" novalidate>
+        <label>Gender
+          <select name="gender" required>
+            <option value="">Choose…</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="non_binary">Non-binary</option>
+            <option value="prefer_not_say">Prefer not to say</option>
+          </select>
+        </label>
+
+        <label>Birth year
+          <input name="birth_year" type="number" inputmode="numeric" min="1920" max="2015" placeholder="e.g. 2001" required />
+        </label>
+
+        <label>Country
+          <input name="country" type="text" placeholder="e.g. Israel" autocomplete="country-name" />
+        </label>
+
+        <fieldset>
+          <legend>How interested are you in art?</legend>
+          <div class="scale">
+            <span>Not at all</span>
+            <input name="art_interest" type="range" min="1" max="5" value="3" />
+            <span>Very</span>
+          </div>
+        </fieldset>
+
+        <label>How often do you visit museums or galleries?
+          <select name="museum_visits" required>
+            <option value="">Choose…</option>
+            <option value="never">Never</option>
+            <option value="yearly">About once a year</option>
+            <option value="few_per_year">A few times a year</option>
+            <option value="monthly">Monthly</option>
+            <option value="weekly">Weekly or more</option>
+          </select>
+        </label>
+
+        <label>Art education
+          <select name="art_education" required>
+            <option value="">Choose…</option>
+            <option value="none">None</option>
+            <option value="some_courses">Some courses</option>
+            <option value="degree">Art degree</option>
+            <option value="professional">I work in art</option>
+          </select>
+        </label>
+
+        <label class="consent">
+          <input name="consent" type="checkbox" required />
+          <span>I agree to take part. Besides my answers above, the app records how I interact with it
+            (e.g. how long I look at each card, which details I open). No name or email is collected.</span>
+        </label>
+
+        <p id="form-error" class="error" hidden></p>
+        <button type="submit" class="btn-primary">Start swiping</button>
+      </form>
+    </section>
+
+    <!-- ============ 2. DECK ============ -->
+    <section id="screen-deck" class="screen" hidden>
+      <header class="deck-header">
+        <span class="logo">Art Swipe</span>
+        <span id="progress"></span>
+      </header>
+
+      <div id="deck"></div>
+
+      <div class="actions">
+        <button id="btn-dislike" class="round dislike" aria-label="Dislike">✕</button>
+        <button id="btn-info" class="round info" aria-label="Details">i</button>
+        <button id="btn-like" class="round like" aria-label="Like">♥</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. DONE ============ -->
+    <section id="screen-done" class="screen" hidden>
+      <h1>That's all!</h1>
+      <p id="done-summary" class="lead"></p>
+      <button id="btn-restart" class="btn-primary">Swipe again</button>
+    </section>
+  </main>
+
+  <!-- ============ DETAIL VIEW (inner swiping) ============ -->
+  <div id="detail" hidden>
+    <button id="detail-close" aria-label="Close">✕</button>
+    <div id="detail-viewport">
+      <div id="detail-track">
+        <article class="panel" data-panel="artwork"><img id="d-img" alt="" /></article>
+        <article class="panel" data-panel="about"><div class="panel-body" id="d-about"></div></article>
+        <article class="panel" data-panel="artist"><div class="panel-body" id="d-artist"></div></article>
+      </div>
+    </div>
+    <nav id="detail-dots">
+      <button data-i="0">Artwork</button>
+      <button data-i="1">About</button>
+      <button data-i="2">Artist</button>
+    </nav>
+    <div class="actions">
+      <button id="d-dislike" class="round dislike" aria-label="Dislike">✕</button>
+      <button id="d-like" class="round like" aria-label="Like">♥</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+</body>
+</html>
