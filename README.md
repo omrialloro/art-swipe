@@ -2,6 +2,8 @@
 
 A Tinder-style web app for artworks, built to teach **Supabase** (database) and **Vercel** (hosting).
 
+**Live:** https://art-swipe-psi.vercel.app
+
 - Swipe **right** = like, **left** = dislike (or use the buttons, or ← / → keys)
 - **Tap** a card to open it. Inside, swipe between three panels: **Artwork → About → Artist**
 - Everything the user does is written to a Postgres database: their profile, every swipe, and every inner-panel visit, with timings.
@@ -44,10 +46,15 @@ Open http://localhost:5173. A yellow banner says **Demo mode**. Open the browser
 
 ## 3. Deploy (Vercel)
 
-It's a static site, so Vercel needs no configuration.
+This repo is connected to Vercel, so **every push to `main` deploys automatically**:
 
-- **Option A:** push the folder to GitHub, then on vercel.com go to **Add New → Project**, import the repo, and click **Deploy**.
-- **Option B:** from the folder, run `npx vercel` and answer the questions. Then run `npx vercel --prod`.
+```bash
+git add -A && git commit -m "describe your change" && git push
+```
+
+Pushes to other branches get their own preview URL. That's handy for students trying out changes without touching the live site.
+
+To set up your own copy: fork the repo, then on vercel.com go to **Add New → Project**, import your fork, and click **Deploy**. It's a static site, so it needs no configuration.
 
 ---
 
