@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Art Swipe Results</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="dashboard.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f9f9f7;
+      --surface: #fcfcfb;
+      --ink: #0b0b0b;
+      --ink-2: #52514e;
+      --muted: #898781;
+      --grid: #e1e0d9;
+      --axis: #c3c2b7;
+      --ring: rgba(11,11,11,.10);
+      --series: #2a78d6;
+      --wash: rgba(42,120,214,.10);
+      --notice: #fdf3dc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+        --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+        --series: #3987e5; --wash: rgba(57,135,229,.12); --notice: #3a2f14;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+      --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+      --series: #3987e5; --wash: rgba(57,135,229,.12); --notice: #3a2f14;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+    h1 { font-size: 22px; font-weight: 600; margin: 0; }
+    header .meta { color: var(--muted); font-size: 13px; }
+    header a { color: var(--ink-2); }
+    .notice { background: var(--notice); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; color: var(--ink); }
+    .notice code { font-size: 12px; }
+
+    .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1000px) { .tiles { grid-template-columns: repeat(6, 1fr); } }
+    .tile, .card { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
+    .tile { padding: 14px 16px; }
+    .tile .label { color: var(--ink-2); font-size: 13px; }
+    .tile .value { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .tile .hint { color: var(--muted); font-size: 12px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 12px; }
+    .card { padding: 16px; min-width: 0; }
+    .card.wide { grid-column: 1 / -1; }
+    .card h2 { font-size: 15px; font-weight: 600; margin: 0; }
+    .card .sub { color: var(--ink-2); font-size: 13px; margin: 2px 0 14px; }
+    .empty { color: var(--muted); padding: 20px 0; }
+
+    /* horizontal bars */
+    .bars { display: flex; flex-direction: column; }
+    .bar-row { display: grid; grid-template-columns: minmax(90px, 38%) 1fr; align-items: center; gap: 12px; padding: 5px 0; cursor: default; border-radius: 6px; }
+    .bar-row:hover { background: var(--wash); }
+    .bar-label { min-width: 0; }
+    .bar-label b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-label span { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { display: flex; align-items: center; gap: 8px; min-width: 0; border-left: 1px solid var(--axis); height: 24px; }
+    .bar-fill { height: 18px; max-height: 24px; background: var(--series); border-radius: 0 4px 4px 0; flex: none; }
+    .bar-value { color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* line chart */
+    .line svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .line text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+    details { margin-top: 12px; }
+    summary { color: var(--ink-2); font-size: 12px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--grid); }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--ink-2); font-weight: 500; }
+
+    #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ring), 0 6px 18px rgba(0,0,0,.18); border-radius: 8px; padding: 8px 10px; font-size: 12px; min-width: 140px; }
+    #tip b { display: block; margin-bottom: 4px; font-weight: 600; }
+    #tip .r { display: flex; justify-content: space-between; gap: 14px; color: var(--ink-2); }
+    #tip .r span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Art Swipe Results</h1>
+      <div class="meta"><span id="updated">Loading…</span> · <a href="./">Open the app</a></div>
+    </header>
+    <div id="notice" class="notice" hidden></div>
+
+    <section class="tiles" id="tiles"></section>
+
+    <section class="grid">
+      <article class="card wide">
+        <h2>Like rate by artwork</h2>
+        <p class="sub">Share of swipes that were likes, most liked first</p>
+        <div id="c-artworks"></div>
+      </article>
+
+      <article class="card">
+        <h2>Decision time through the deck</h2>
+        <p class="sub">Median time to swipe, by card position (1 = first card shown)</p>
+        <div id="c-position"></div>
+      </article>
+
+      <article class="card">
+        <h2>Time on each detail panel</h2>
+        <p class="sub">Median time spent per visit, inside the inner swipe view</p>
+        <div id="c-panels"></div>
+      </article>
+
+      <article class="card">
+        <h2>Does looking closer change the verdict?</h2>
+        <p class="sub">Like rate when the details were opened vs. not</p>
+        <div id="c-details"></div>
+      </article>
+
+      <article class="card">
+        <h2>Hesitation</h2>
+        <p class="sub">Drag swipes only: median decision time when the finger changed direction mid-drag</p>
+        <div id="c-hesitation"></div>
+      </article>
+
+      <article class="card">
+        <h2>Like rate by interest in art</h2>
+        <p class="sub">Self-reported interest, 1 (not at all) to 5 (very)</p>
+        <div id="c-interest"></div>
+      </article>
+
+      <article class="card">
+        <h2>Participants by age group</h2>
+        <p class="sub">Number of participants per decade of age</p>
+        <div id="c-age"></div>
+      </article>
+
+      <article class="card">
+        <h2>Participants by gender</h2>
+        <p class="sub">Number of participants</p>
+        <div id="c-gender"></div>
+      </article>
+
+      <article class="card">
+        <h2>How people swiped</h2>
+        <p class="sub">Swipes by input method, and participants by device</p>
+        <div id="c-input"></div>
+        <div id="c-devices" style="margin-top:14px"></div>
+      </article>
+    </section>
+  </main>
+  <div id="tip" hidden></div>
+</body>
+</html>

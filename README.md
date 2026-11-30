@@ -56,6 +56,14 @@ Pushes to other branches get their own preview URL. That's handy for students tr
 
 To set up your own copy: fork the repo, then on vercel.com go to **Add New → Project**, import your fork, and click **Deploy**. It's a static site, so it needs no configuration.
 
+## 4. Results dashboard
+
+Open **`/dashboard.html`** (the app links to it on the last screen). It shows like rates per artwork, decision time through the deck, time spent on each detail panel, hesitation, and who took part. It refreshes every 20 seconds.
+
+To set it up, run `supabase/dashboard.sql` once in the SQL Editor. Add `?sample` to the URL to preview it with made-up data.
+
+**How it stays private:** the dashboard can't read the research tables either. Instead it calls one database function, `dashboard_stats()`. The function runs with the owner's rights (`security definer`) but returns **only aggregates**: counts, percentages and medians, never a single participant's row. Participants with country `TEST` are left out.
+
 ---
 
 ## The data model

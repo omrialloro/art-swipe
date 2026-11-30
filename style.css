@@ -130,3 +130,5 @@ input[type=text], input[type=number], select {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
   background: var(--dislike); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 14px; z-index: 20;
 }
+
+.results-link { display: block; text-align: center; margin-top: 16px; color: var(--accent); }
