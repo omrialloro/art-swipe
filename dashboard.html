@@ -19,6 +19,7 @@
       --axis: #c3c2b7;
       --ring: rgba(11,11,11,.10);
       --series: #2a78d6;
+      --series-2: #eb6834;
       --wash: rgba(42,120,214,.10);
       --notice: #fdf3dc;
     }
@@ -27,14 +28,14 @@
         color-scheme: dark;
         --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
         --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
-        --series: #3987e5; --wash: rgba(57,135,229,.12); --notice: #3a2f14;
+        --series: #3987e5; --series-2: #d95926; --wash: rgba(57,135,229,.12); --notice: #3a2f14;
       }
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
       --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
       --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
-      --series: #3987e5; --wash: rgba(57,135,229,.12); --notice: #3a2f14;
+      --series: #3987e5; --series-2: #d95926; --wash: rgba(57,135,229,.12); --notice: #3a2f14;
     }
 
     * { box-sizing: border-box; }
@@ -72,6 +73,13 @@
     .bar-label span { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bar-track { display: flex; align-items: center; gap: 8px; min-width: 0; border-left: 1px solid var(--axis); height: 24px; }
     .bar-fill { height: 18px; max-height: 24px; background: var(--series); border-radius: 0 4px 4px 0; flex: none; }
+    .bar-fill.s2 { background: var(--series-2); }
+    .bar-stack { display: flex; gap: 2px; flex: none; }          /* 2px surface gap between segments */
+    .bar-stack .bar-fill { border-radius: 0; }
+    .bar-stack .bar-fill:last-child { border-radius: 0 4px 4px 0; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--ink-2); font-size: 12px; margin: -6px 0 10px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--series); }
+    .legend i.s2 { background: var(--series-2); }
     .bar-value { color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* line chart */
@@ -107,6 +115,13 @@
         <h2>Like rate by artwork</h2>
         <p class="sub">Share of swipes that were likes, most liked first</p>
         <div id="c-artworks"></div>
+      </article>
+
+      <article class="card wide">
+        <h2>Time spent per artwork</h2>
+        <p class="sub">Average seconds per swipe, longest first (pauses over 2 min are capped)</p>
+        <div class="legend"><span><i></i>Looking at the card</span><span><i class="s2"></i>Reading the details</span></div>
+        <div id="c-time"></div>
       </article>
 
       <article class="card">

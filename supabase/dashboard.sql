@@ -42,7 +42,12 @@ select json_build_object(
              count(s.id) as swipes,
              round(100.0 * avg((s.direction = 'like')::int), 1) as like_pct,
              round(percentile_cont(0.5) within group (order by s.decision_ms)) as median_ms,
-             round(100.0 * avg(s.opened_details::int), 1) as opened_pct
+             round(100.0 * avg(s.opened_details::int), 1) as opened_pct,
+             -- average time split into "looking at the card" + "reading the details".
+             -- Averages (not medians) so the two parts add up to the total;
+             -- each swipe is capped at 2 minutes so one long pause can't dominate.
+             round(avg(least(greatest(s.decision_ms - s.details_ms, 0), 120000))) as avg_card_ms,
+             round(avg(least(s.details_ms, 120000))) as avg_details_ms
       from artworks a
       join artists ar on ar.id = a.artist_id
       left join s on s.artwork_id = a.id

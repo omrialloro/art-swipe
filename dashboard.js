@@ -65,6 +65,35 @@ function bars(el, rows, o) {
   });
 }
 
+/* ---------- stacked horizontal bars (2 segments) ---------- */
+function stackedBars(el, rows, o) {
+  if (!rows.length) {
+    el.innerHTML = '<div class="empty">No data yet</div>';
+    return;
+  }
+  const total = (r) => (o.a(r) ?? 0) + (o.b(r) ?? 0);
+  const max = Math.max(...rows.map(total), 1);
+  el.innerHTML = `<div class="bars">${rows.map((r, i) => {
+    const fa = (o.a(r) ?? 0) / max, fb = (o.b(r) ?? 0) / max;
+    return `<div class="bar-row" data-i="${i}">
+      <div class="bar-label"><b>${esc(o.label(r))}</b><span>${esc(o.sub(r))}</span></div>
+      <div class="bar-track">
+        <div class="bar-stack" style="width:calc((100% - 92px) * ${(fa + fb).toFixed(4)})">
+          <div class="bar-fill" style="flex:${(fa / (fa + fb || 1)).toFixed(4)}"></div>
+          ${fb > 0 ? `<div class="bar-fill s2" style="flex:${(fb / (fa + fb)).toFixed(4)}"></div>` : ''}
+        </div>
+        <span class="bar-value">${esc(o.fmt(total(r)))}</span>
+      </div>
+    </div>`;
+  }).join('')}</div>` + tableView(rows, o.table);
+
+  el.querySelectorAll('.bar-row').forEach(row => {
+    const r = rows[row.dataset.i];
+    row.addEventListener('mousemove', e => showTip(e, o.label(r), o.tip(r)));
+    row.addEventListener('mouseleave', hideTip);
+  });
+}
+
 /* ---------- line chart (single series, with crosshair) ---------- */
 function niceStep(max, target = 4) {
   const raw = max / target, mag = 10 ** Math.floor(Math.log10(raw));
@@ -155,6 +184,17 @@ function render(d) {
     fmt: (v, a) => `${pct(v)} · ${a.swipes} swipes`,
     tip: a => [['Like rate', pct(a.like_pct, 1)], ['Swipes', num(a.swipes)], ['Median decision', secs(a.median_ms)], ['Opened details', pct(a.opened_pct, 1)]],
     table: [['Artwork', a => a.title], ['Artist', a => a.artist], ['Swipes', a => a.swipes], ['Like %', a => a.like_pct], ['Median ms', a => a.median_ms], ['Opened details %', a => a.opened_pct]],
+  });
+
+  const timed = (d.artworks || []).filter(a => a.swipes > 0 && a.avg_card_ms != null)
+    .sort((x, y) => (y.avg_card_ms + y.avg_details_ms) - (x.avg_card_ms + x.avg_details_ms));
+  stackedBars($('#c-time'), timed, {
+    label: a => a.title, sub: a => a.artist,
+    a: a => a.avg_card_ms, b: a => a.avg_details_ms, fmt: v => secs(v),
+    tip: a => [['Total (average)', secs(a.avg_card_ms + a.avg_details_ms)], ['Looking at the card', secs(a.avg_card_ms)],
+               ['Reading the details', secs(a.avg_details_ms)], ['Median total', secs(a.median_ms)], ['Opened details', pct(a.opened_pct, 1)], ['Swipes', num(a.swipes)]],
+    table: [['Artwork', a => a.title], ['Swipes', a => a.swipes], ['Avg card ms', a => a.avg_card_ms], ['Avg details ms', a => a.avg_details_ms],
+            ['Avg total ms', a => a.avg_card_ms + a.avg_details_ms], ['Median total ms', a => a.median_ms]],
   });
 
   line($('#c-position'), d.by_position || [], {

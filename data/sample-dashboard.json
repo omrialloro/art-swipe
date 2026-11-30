@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T14:13:10.444+00:00",
+ "generated_at": "2026-11-30T14:40:50.309+00:00",
  "totals": {
   "participants": 47,
   "swipes": 752,
@@ -16,7 +16,9 @@
    "swipes": 47,
    "like_pct": 85.1,
    "median_ms": 2852,
-   "opened_pct": 38.3
+   "opened_pct": 38.3,
+   "avg_card_ms": 2490,
+   "avg_details_ms": 3396
   },
   {
    "id": 5,
@@ -25,7 +27,9 @@
    "swipes": 47,
    "like_pct": 80.9,
    "median_ms": 2641,
-   "opened_pct": 25.5
+   "opened_pct": 25.5,
+   "avg_card_ms": 2360,
+   "avg_details_ms": 2129
   },
   {
    "id": 13,
@@ -34,7 +38,9 @@
    "swipes": 47,
    "like_pct": 76.6,
    "median_ms": 2281,
-   "opened_pct": 31.9
+   "opened_pct": 31.9,
+   "avg_card_ms": 2235,
+   "avg_details_ms": 2731
   },
   {
    "id": 9,
@@ -43,7 +49,9 @@
    "swipes": 47,
    "like_pct": 72.3,
    "median_ms": 2958,
-   "opened_pct": 44.7
+   "opened_pct": 44.7,
+   "avg_card_ms": 2157,
+   "avg_details_ms": 4551
   },
   {
    "id": 8,
@@ -52,7 +60,9 @@
    "swipes": 47,
    "like_pct": 63.8,
    "median_ms": 2326,
-   "opened_pct": 27.7
+   "opened_pct": 27.7,
+   "avg_card_ms": 2363,
+   "avg_details_ms": 2823
   },
   {
    "id": 7,
@@ -61,7 +71,9 @@
    "swipes": 47,
    "like_pct": 63.8,
    "median_ms": 2941,
-   "opened_pct": 38.3
+   "opened_pct": 38.3,
+   "avg_card_ms": 2458,
+   "avg_details_ms": 3578
   },
   {
    "id": 6,
@@ -70,7 +82,9 @@
    "swipes": 47,
    "like_pct": 63.8,
    "median_ms": 2497,
-   "opened_pct": 23.4
+   "opened_pct": 23.4,
+   "avg_card_ms": 2310,
+   "avg_details_ms": 2155
   },
   {
    "id": 12,
@@ -79,7 +93,9 @@
    "swipes": 47,
    "like_pct": 61.7,
    "median_ms": 2850,
-   "opened_pct": 34
+   "opened_pct": 34,
+   "avg_card_ms": 2275,
+   "avg_details_ms": 3281
   },
   {
    "id": 11,
@@ -88,7 +104,9 @@
    "swipes": 47,
    "like_pct": 59.6,
    "median_ms": 2261,
-   "opened_pct": 19.1
+   "opened_pct": 19.1,
+   "avg_card_ms": 2216,
+   "avg_details_ms": 2050
   },
   {
    "id": 16,
@@ -97,7 +115,9 @@
    "swipes": 47,
    "like_pct": 57.4,
    "median_ms": 2847,
-   "opened_pct": 29.8
+   "opened_pct": 29.8,
+   "avg_card_ms": 2480,
+   "avg_details_ms": 2994
   },
   {
    "id": 10,
@@ -106,7 +126,9 @@
    "swipes": 47,
    "like_pct": 55.3,
    "median_ms": 3018,
-   "opened_pct": 38.3
+   "opened_pct": 38.3,
+   "avg_card_ms": 2265,
+   "avg_details_ms": 3589
   },
   {
    "id": 15,
@@ -115,7 +137,9 @@
    "swipes": 47,
    "like_pct": 55.3,
    "median_ms": 3041,
-   "opened_pct": 34
+   "opened_pct": 34,
+   "avg_card_ms": 2183,
+   "avg_details_ms": 2677
   },
   {
    "id": 3,
@@ -124,7 +148,9 @@
    "swipes": 47,
    "like_pct": 48.9,
    "median_ms": 3127,
-   "opened_pct": 36.2
+   "opened_pct": 36.2,
+   "avg_card_ms": 2396,
+   "avg_details_ms": 3172
   },
   {
    "id": 4,
@@ -133,7 +159,9 @@
    "swipes": 47,
    "like_pct": 40.4,
    "median_ms": 3532,
-   "opened_pct": 42.6
+   "opened_pct": 42.6,
+   "avg_card_ms": 2510,
+   "avg_details_ms": 4015
   },
   {
    "id": 14,
@@ -142,7 +170,9 @@
    "swipes": 47,
    "like_pct": 29.8,
    "median_ms": 2942,
-   "opened_pct": 29.8
+   "opened_pct": 29.8,
+   "avg_card_ms": 2562,
+   "avg_details_ms": 2721
   },
   {
    "id": 1,
@@ -151,7 +181,9 @@
    "swipes": 47,
    "like_pct": 25.5,
    "median_ms": 3270,
-   "opened_pct": 27.7
+   "opened_pct": 27.7,
+   "avg_card_ms": 2667,
+   "avg_details_ms": 3546
   }
  ],
  "by_position": [
